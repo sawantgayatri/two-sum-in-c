@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+    int* result = (int*)malloc(sizeof(int) * 2);
+    // Assumes exactly one solution exists, as per the typical LeetCode problem constraints.
+
+    for (int i = 0; i < numsSize - 1; i++) {
+        for (int j = i + 1; j < numsSize; j++) {
+            if (nums[i] + nums[j] == target) {
+                result[0] = i;
+                result[1] = j;
+                *returnSize = 2;
+                return result;
+            }
+        }
+    }
+    
+    // In a real-world scenario, you might handle cases with no solution.
+    // For LeetCode, it's assumed one exists.
+    *returnSize = 0;
+    return NULL; 
+}
+
+int main() {
+    int nums[] = {2, 7, 11, 15};
+    int target = 9;
+    int returnSize;
+    // The caller is responsible for freeing the allocated memory.
+    int* indices = twoSum(nums, 4, target, &returnSize);
+
+    if (indices != NULL) {
+        printf("Indices: [%d, %d]\n", indices[0], indices[1]); // Output: Indices: [0, 1]
+        free(indices);
+    } else {
+        printf("No solution found.\n");
+    }
+
+    return 0;
+}
